@@ -1,4 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
+import type { MessageParam } from '@anthropic-ai/sdk/resources/messages/messages';
 import { ModelProvider, ModelConfig, ChatMessage, ChatResponse } from '@/types';
 
 export interface IModelProvider {
@@ -15,12 +16,12 @@ export class AnthropicProvider implements IModelProvider {
   async chat(messages: ChatMessage[], config: ModelConfig): Promise<ChatResponse> {
     // Convert messages to Anthropic format
     const systemMessage = messages.find(m => m.role === 'system');
-    const conversationMessages = messages
+    const conversationMessages: MessageParam[] = messages
       .filter(m => m.role !== 'system')
       .map(m => ({
         role: m.role === 'user' ? 'user' : 'assistant',
         content: m.content,
-      })) as Anthropic.MessageParam[];
+      }));
 
     const response = await this.client.messages.create({
       model: config.model || 'claude-3-5-sonnet-20241022',
