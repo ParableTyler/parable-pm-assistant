@@ -33,3 +33,22 @@ export interface AppConfig {
   defaultMaxTokens: number;
 }
 
+// Brief Editor Types
+export interface BriefUpdateRequest {
+  type: 'outline' | 'document' | 'critique' | 'summary';
+  userPrompt?: string;
+  outlineContent?: string;
+  documentContent?: string;
+  outlinePromptContent?: string;
+  documentPromptContent?: string;
+  critiquePromptContent?: string;
+  lastOutlineContext?: string;
+  lastDocumentContext?: string;
+  previousOutline?: string;
+  previousDocument?: string;
+}
+
+export interface BriefUpdateResponse {
+  content: string;
+}
+
