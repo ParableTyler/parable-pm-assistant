@@ -456,7 +456,7 @@ We will measure success through key performance indicators including user adopti
   }, [input, chatHeight]);
 
   return (
-    <div className="flex flex-col h-screen bg-white">
+    <div className="flex flex-col h-screen bg-pink-200">
       <div className="flex items-center justify-between border-b px-4">
         <div className="flex items-center gap-2 text-sm">
           <button
